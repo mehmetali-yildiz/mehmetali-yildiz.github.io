@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehmet Ali Yıldız | Yazılım & AI Otomasyon Geliştirici</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #161f33;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero - Kompakt tutuldu ki projeler hemen görünsün */
+    .hero {
+      padding: 56px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    /* Section */
+    section { padding: 56px 0; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Projects Grid - Öne Çıkan Kartlar */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.5);
+      background: var(--surface-hover);
+    }
+    .project-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(145deg, #111827 0%, #0f1c2e 100%);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .project-category {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .project-link {
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+    }
+    .project-link:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .project-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+    .project-impact {
+      font-size: 0.88rem;
+      color: #d1d5db;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 18px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    /* About & Skills */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .skills-box h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .skill-group { margin-bottom: 16px; }
+    .skill-group:last-child { margin-bottom: 0; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 16px 0 20px;
+    }
+    .footer-links a {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .copyright {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-column: span 1; }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Mehmet Ali Yıldız<span>.dev</span></a>
+      <nav class="nav-links">
+        <a href="#projeler">Projeler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Uzun Dönem Staj &amp; Freelance Projeler İçin Uygun
+      </div>
+      <h1>AI Otomasyon, Backend ve Ağ Sistemleri Geliştiriyorum.</h1>
+      <p>
+        Bilgisayar Mühendisliği 3. sınıf öğrencisiyim. Canlı Linux sunucularda çalışan yapay zekâ otomasyonları, asenkron Python API servisleri ve özel web/e-ticaret entegrasyonları üretiyorum.
+      </p>
+      <div class="hero-actions">
+        <a href="#projeler" class="btn btn-primary">Projeleri İncele</a>
+        <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+        <a href="https://linkedin.com/in/KULLANICI_ADIN" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        <a href="mailto:mehmetaliyildiz.dev@gmail.com" class="btn btn-secondary">E-posta Gönder</a>
+      </div>
+    </section>
+
+    <!-- Projeler (Ana Odak) -->
+    <section id="projeler">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Öne Çıkan Projeler</h2>
+          <p class="section-subtitle">Üretim ortamında (production) çalışan sistemler ve mühendislik projeleri</p>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Öne Çıkan Büyük Kart -->
+        <article class="project-card featured">
+          <div>
+            <div class="project-top">
+              <span class="project-category">AI Otomasyon · Canlı Sistem</span>
+              <a href="https://silayolu.com" target="_blank" rel="noopener" class="project-link">silayolu.com &rarr;</a>
+            </div>
+            <h3>SılaYolu AI — Otonom Haber &amp; Yayın Kuyruğu</h3>
+            <p class="project-desc">
+              Avrupa’daki farklı haber kaynaklarını takip eden editörler için geliştirilmiş uçtan uca yapay zekâ yayın boru hattı. Sistem RSS akışlarından haberleri toplar, Türkçeye çevirir, konuya göre sınıflandırır ve güncellik/uygunluk puanına göre WordPress’e aktarır.
+            </p>
+            <div class="project-impact">
+              <strong>Mimari &amp; Etki:</strong> Linux VPS üzerinde zamanlanmış (cron) görevlerle 7/24 kesintisiz çalışır; manuel haber tarama ve taslak hazırlama süresini dakikalara indirir.
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">WordPress REST API</span>
+            <span class="tag">Linux VPS</span>
+          </div>
+        </article>
+
+        <!-- Kart 2 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category">Medya Otomasyonu</span>
+              <span class="project-link">Production</span>
+            </div>
+            <h3>Haberden Reels’e — Otomatik Video Üretici</h3>
+            <p class="project-desc">
+              Haber metinlerinden seslendirmeli ve senkronize altyazılı dikey videolar üreten otomasyon aracı. Sahne görsellerinin haberle uyumunu değerlendirir; Instagram, Facebook ve TikTok paylaşım durumlarını ayrı ayrı takip eder.
+            </p>
+            <div class="project-impact">
+              <strong>Öne Çıkan:</strong> Metinden sese (TTS), altyazı eşleştirme ve Meta Graph API entegrasyonu tek akışta birleştirildi.
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">TTS</span>
+            <span class="tag">FFmpeg</span>
+            <span class="tag">Meta Graph API</span>
+          </div>
+        </article>
+
+        <!-- Kart 3 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category">Backend &amp; Ağ Mühendisliği</span>
+              <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener" class="project-link">GitHub &rarr;</a>
+            </div>
+            <h3>PulseRoute API &amp; TCP Soket Çerçevesi</h3>
+            <p class="project-desc">
+              FastAPI ve PostgreSQL tabanlı asenkron REST API servisi (PulseRoute) ile macOS ve Kali Linux ortamlarında test edilmiş çok sürümlü Python TCP istemci-sunucu soket haberleşme altyapısı.
+            </p>
+            <div class="project-impact">
+              <strong>Odak:</strong> Asenkron veri tabanı göçleri (Alembic), düşük seviye soket haberleşmesi ve Wireshark ile paket analizi.
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag">FastAPI</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">TCP/IP Sockets</span>
+            <span class="tag">Docker</span>
+          </div>
+        </article>
+
+        <!-- Kart 4 -->
+        <article class="project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-category">E-Ticaret &amp; CRM</span>
+              <a href="https://turkiyeyolyardimi.com" target="_blank" rel="noopener" class="project-link">turkiyeyolyardimi.com &rarr;</a>
+            </div>
+            <h3>Türkiye Yol Yardımı — Özel Ödeme &amp; CRM Akışı</h3>
+            <p class="project-desc">
+              Yol yardım paketi satın alan kullanıcılar için özelleştirilmiş WooCommerce sepet, kupon ve ödeme ekranları. Kampanya görsellerini ve gösterim sıklığını panelden yöneten özel WordPress eklentisi ve FluentCRM otomasyonu geliştirildi.
+            </p>
+          </div>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">WooCommerce</span>
+            <span class="tag">FluentCRM</span>
+            <span class="tag">WordPress</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Hakkımda & Yetkinlikler -->
+    <section id="hakkimda">
+      <div class="section-header">
+        <h2 class="section-title">Hakkımda &amp; Teknik Altyapı</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Muğla Sıtkı Koçman Üniversitesi <strong>Bilgisayar Mühendisliği (%100 İngilizce)</strong> 3. sınıf öğrencisiyim.
+          </p>
+          <p>
+            Freelance projelerde müşterilerle ihtiyaç analizi yapıyor, Python ve PHP ile üretim ortamında çalışan otomasyonlar ve web sistemleri geliştiriyor, bu uygulamaları Linux sunucular (Plesk/VPS) üzerinde yönetiyorum.
+          </p>
+          <p>
+            Akademik ve kişisel çalışmalarımda işletim sistemleri eşzamanlılık (concurrency), bilgisayar ağları (Wireshark paket analizi, Cisco Packet Tracer) ve veritabanı mimarisi üzerine odaklanıyorum.
+          </p>
+        </div>
+        <div class="skills-box">
+          <div class="skill-group">
+            <h4>Backend &amp; AI</h4>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">LLM / API Entegrasyonu</span>
+              <span class="tag">PHP</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h4>Sistem, Ağ &amp; Araçlar</h4>
+            <div class="tags">
+              <span class="tag">Linux / Plesk</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Wireshark</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">WordPress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="iletisim">
+    <div class="container">
+      <h2 class="section-title">Birlikte Çalışalım</h2>
+      <p class="section-subtitle" style="margin-top: 6px;">Staj, part-time pozisyonlar veya özel AI otomasyon projeleri için ulaşabilirsiniz.</p>
+      <div class="footer-links">
+        <a href="mailto:mehmetaliyildiz.dev@gmail.com">mehmetaliyildiz.dev@gmail.com</a>
+        <a href="https://github.com/KULLANICI_ADIN" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/KULLANICI_ADIN" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="copyright">© 2026 Mehmet Ali Yıldız · Muğla, Türkiye</p>
+    </div>
+  </footer>
+
+</body>
+</html>
